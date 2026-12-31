@@ -1214,7 +1214,7 @@ function createHighlightItem(entries: HighlightEntry[], pageUrl: string): HTMLEl
 	content.className = 'highlight-item-content';
 
 	const joined = entries.map(e => e.data.content || '').join('\n');
-	content.replaceChildren(DOMPurify.sanitize(joined, { RETURN_DOM_FRAGMENT: true }));
+	content.replaceChildren(DOMPurify.sanitize(joined, { RETURN_DOM_FRAGMENT: true }) ?? document.createDocumentFragment());
 	// A grouped selection may include stored <li> fragments; wrap consecutive
 	// orphan <li>s in a <ul> so the list renders with its bullets intact.
 	wrapOrphanListItems(content);

@@ -218,7 +218,7 @@ export async function translatePage() {
 				element.placeholder = translation;
 			} else {
 				// Sanitize HTML content before inserting
-				element.replaceChildren(DOMPurify.sanitize(translation, { RETURN_DOM_FRAGMENT: true }));
+				element.replaceChildren(DOMPurify.sanitize(translation, { RETURN_DOM_FRAGMENT: true }) ?? document.createDocumentFragment());
 			}
 		}
 	});
